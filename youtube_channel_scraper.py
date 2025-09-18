@@ -60,12 +60,12 @@ class YouTubeChannelScraper:
             channel_info = channel_response['items'][0]
             return {
                 'channel_id': channel_id,
-                'title': channel_info['snippet']['title'],
-                'description': channel_info['snippet']['description'],
-                'subscriber_count': channel_info['statistics'].get('subscriberCount', '0'),
-                'video_count': channel_info['statistics'].get('videoCount', '0'),
-                'view_count': channel_info['statistics'].get('viewCount', '0'),
-                'upload_playlist_id': channel_info['contentDetails']['relatedPlaylists']['uploads']
+                'title': channel_info.get('snippet', {}).get('title', ''),
+                'description': channel_info.get('snippet', {}).get('description', ''),
+                'subscriber_count': channel_info.get('statistics', {}).get('subscriberCount', '0'),
+                'video_count': channel_info.get('statistics', {}).get('videoCount', '0'),
+                'view_count': channel_info.get('statistics', {}).get('viewCount', '0'),
+                'upload_playlist_id': channel_info.get('contentDetails', {}).get('relatedPlaylists', {}).get('uploads', '')
             }
             
         except Exception as e:
@@ -138,16 +138,16 @@ class YouTubeChannelScraper:
             
             return {
                 'video_id': video_id,
-                'title': snippet['title'],
-                'description': snippet['description'],
-                'published_at': snippet['publishedAt'],
-                'channel_title': snippet['channelTitle'],
-                'duration': content_details['duration'],
+                'title': snippet.get('title', ''),
+                'description': snippet.get('description', ''),
+                'published_at': snippet.get('publishedAt', ''),
+                'channel_title': snippet.get('channelTitle', ''),
+                'duration': content_details.get('duration', ''),
                 'view_count': statistics.get('viewCount', '0'),
                 'like_count': statistics.get('likeCount', '0'),
                 'comment_count': statistics.get('commentCount', '0'),
                 'url': f"https://www.youtube.com/watch?v={video_id}",
-                'thumbnail_url': snippet['thumbnails']['high']['url']
+                'thumbnail_url': snippet.get('thumbnails', {}).get('high', {}).get('url', '')
             }
             
         except Exception as e:
